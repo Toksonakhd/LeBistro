@@ -1,0 +1,152 @@
+header {
+  background: #f3efe5;
+  border-bottom: 1px solid #d9cdb7;
+}
+
+.header-container {
+  max-width: 1180px;
+  min-height: 65px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: #641c26;
+  flex-shrink: 0;
+
+  span {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+  }
+
+  small {
+    color: #ae8543;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-top: 3px;
+  }
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  a {
+    position: relative;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    color: #39342e;
+    cursor: pointer;
+    transition: 0.2s;
+
+    &:hover,
+    &.active {
+      color: #641c26;
+    }
+
+    &.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -11px;
+      width: 100%;
+      height: 2px;
+      background: #ae8543;
+    }
+  }
+}
+
+.header-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.languages {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  button {
+    position: relative;
+    padding: 0 3px;
+    background: transparent;
+    border: none;
+    color: #a39a8a;
+    font-size: 12px;
+    font-weight: 600;
+
+    &.selected {
+      color: #641c26;
+    }
+
+    &.selected::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: #ae8543;
+    }
+  }
+}
+
+.cart {
+  background: transparent;
+  border: none;
+  color: #39342e;
+  padding: 0;
+  display: flex;
+  align-items: center;
+
+  svg {
+    width: 19px;
+    height: 19px;
+  }
+}
+
+.login {
+  background: transparent;
+  border: 1px solid #641c26;
+  color: #641c26;
+  padding: 9px 16px;
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: 0.2s;
+
+  &:hover {
+    background: #641c26;
+    color: white;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-container {
+    padding: 12px 15px;
+    gap: 15px;
+  }
+
+  nav {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 12px;
+  }
+}

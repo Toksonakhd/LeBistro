@@ -1,0 +1,88 @@
+<main class="menu-container">
+  <section class="menu-heading">
+    <span class="subtitle">LA CARTE</span>
+    <h1>The menu</h1>
+    <p>
+      Cooked from scratch every day. Prices are in dollars,
+      service is on the house.
+    </p>
+  </section>
+
+  <section class="filters">
+    <div class="categories">
+      <button
+        [class.active]="selectedCategory() === 'all'"
+        (click)="selectCategory('all')"
+      >
+        Everything
+      </button>
+
+      @for (category of categories(); track category.id) {
+        <button
+          [class.active]="selectedCategory() === category.slug"
+          (click)="selectCategory(category.slug)"
+        >
+          {{ category.nameEn }}
+        </button>
+      }
+    </div>
+
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m16 16 5 5"/>
+      </svg>
+
+      <input
+        type="text"
+        placeholder="Search dishes..."
+        [ngModel]="search()"
+        (ngModelChange)="search.set($event)"
+      >
+    </div>
+  </section>
+
+  @if (loading()) {
+    <p class="status">Loading dishes...</p>
+  }
+
+  @if (error()) {
+    <p class="status">{{ error() }}</p>
+  }
+
+  <section class="products">
+    @for (dish of filteredDishes(); track dish.id) {
+      <article
+        class="product-card"
+        [routerLink]="['/product-details']"
+        [queryParams]="{ id: dish.id }"
+      >
+        <div class="product-image">
+          <img
+            [src]="'https://srmsapi.stepacademy.ge' + (dish.imageUrl || dish.slowImageUrl)"
+            [alt]="dish.name"
+          >
+        </div>
+
+        <div class="product-content">
+          <div class="product-heading">
+            <h2>{{ dish.name }}</h2>
+            <span class="dots"></span>
+            <strong>${{ dish.price }}</strong>
+          </div>
+
+          <p>{{ dish.description }}</p>
+
+          <button class="details-button">
+            View details
+          </button>
+        </div>
+      </article>
+    } @empty {
+      @if (!loading() && !error()) {
+        <p class="status">No dishes found.</p>
+      }
+    }
+  </section>
+</main>
